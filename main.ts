@@ -8,6 +8,10 @@ if (JOKE.length < 1 || JOKE.length > 280) {
   throw new Error("Joke length out of range: " + String(JOKE.length));
 }
 
+if (JOKE.trim().length === 0) {
+  throw new Error("Joke is empty or whitespace only");
+}
+
 for (const ch of JOKE) {
   const n = ch.codePointAt(0) as number;
   if ((n < 32 && n !== 10) || n === 127) {
